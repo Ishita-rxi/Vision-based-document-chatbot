@@ -5,12 +5,23 @@ import base64
 from dotenv import load_dotenv
 
 load_dotenv()
-API_KEY = os.getenv("KEY")
+ENV_API_KEY = os.getenv("KEY")
+
+st.sidebar.header("🔑 API Configuration")
+
+user_api_key = st.sidebar.text_input(
+    "Enter your OpenRouter API Key",
+    type="password",
+    help="Your API key is used only for this session"
+)
+
+API_KEY = user_api_key if user_api_key else ENV_API_KEY
 
 if not API_KEY:
-    st.error("❌ API key not found. Set OPENROUTER_API_KEY in .env")
+    st.sidebar.warning("Please enter your API key to continue.")
     st.stop()
-
+else:
+    st.sidebar.success("API key loaded successfully ✅")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL_NAME = "openai/gpt-4o-mini"
 
